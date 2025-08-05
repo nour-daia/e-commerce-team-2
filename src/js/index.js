@@ -174,8 +174,10 @@ export const renderProductList = (seller = false) => {
 
   const cardsContainer = getProductsFromStorage(seller);
   cardsContainer.id = "CardsContainer";
-
-  customAppendChild(wrapper, btnContainer, filterContainer, cardsContainer);
+if(!seller){
+customAppendChild(wrapper,filterContainer)
+}
+  customAppendChild(wrapper, btnContainer, cardsContainer);
 
   const main = document.querySelector("main");
   main.innerHTML = "";
